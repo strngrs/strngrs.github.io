@@ -31,4 +31,5 @@ export const STATEMENTS = [
 ];
 
 export const GENDERS = ['male', 'female', 'non-binary', 'prefer not to say'];
-export const SEEKING = ['male', 'female', 'non-binary', 'everyone', 'prefer not to say'];
+// 'prefer not to say' was removed from this list on 2026-12-30 (earlier replies that chose it count as 'everyone')
+export const SEEKING = ['male', 'female', 'non-binary', 'everyone'];

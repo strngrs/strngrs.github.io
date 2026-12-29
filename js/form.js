@@ -45,6 +45,7 @@ $('#dots').innerHTML = DOTS.map(([x, y, s]) => `<i style="left:${x}%;top:${y}%;-
 /* ---------- state ---------- */
 let S = { name: '', age: '', gender: '', answers: Array(STATEMENTS.length).fill(null), seeking: [], igshare: '', ig: '', photoOk: false, termsOk: false, note: '', igNote: '', feedback: '', price: null };
 try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d && Array.isArray(d.answers) && d.answers.length === STATEMENTS.length) S = { ...S, ...d }; } catch (e) {}
+S.seeking = S.seeking.filter(v => SEEKING.includes(v));   // drop options that were removed since the draft was saved
 const persist = () => { try { localStorage.setItem(DRAFT, JSON.stringify(S)); } catch (e) {} };
 
 function paint() {
